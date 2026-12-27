@@ -24,7 +24,9 @@ endforeach()
 option(BUILD_LLVM "Build native Clang and LLD from the pinned fork" OFF)
 if(BUILD_LLVM)
  include(ExternalProject)
- ExternalProject_Add(native-llvm SOURCE_DIR "${PROJECT_SOURCE_DIR}/compiler/llvm-project" SOURCE_SUBDIR llvm
+ ExternalProject_Add(native-llvm GIT_REPOSITORY https://github.com/binji/llvm-project.git
+   GIT_TAG 5dc09c94393510bc8d042a9f07382b53e845c0f2
+   GIT_SUBMODULES "" UPDATE_COMMAND "" SOURCE_SUBDIR llvm
    LIST_SEPARATOR , CMAKE_ARGS -DLLVM_ENABLE_PROJECTS=clang,lld -DLLVM_TARGETS_TO_BUILD=X86,WebAssembly -DCMAKE_BUILD_TYPE=Release -DLLVM_INCLUDE_TESTS=OFF
    BUILD_COMMAND "${CMAKE_COMMAND}" --build <BINARY_DIR> --target clang lld INSTALL_COMMAND "" EXCLUDE_FROM_ALL TRUE)
 endif()

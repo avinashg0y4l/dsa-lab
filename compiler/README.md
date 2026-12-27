@@ -8,15 +8,14 @@ The compiler target verifies the checked-in wasm-clang distribution against mani
 
 ## Optional native source build
 
-The submodule pins the upstream author's LLVM fork at 5dc09c94393510bc8d042a9f07382b53e845c0f2, including Clang, LLD and the binji runtime work. This is a historical research toolchain. Use an isolated development machine with substantial disk space and memory. From the repository root on x86-64 Linux with Git, CMake 3.18–3.31, Make, Python 3 and a host C++ compiler, run
+The optional CMake target clones and pins the upstream author's LLVM fork at 5dc09c94393510bc8d042a9f07382b53e845c0f2, including Clang, LLD and the binji runtime work. This is a historical research toolchain. Use an isolated development machine with substantial disk space and memory. From the repository root on x86-64 Linux with Git, CMake 3.18–3.31, Make, Python 3 and a host C++ compiler, run
 
 ```sh
-git submodule update --init --depth 1 compiler/llvm-project
 cmake -S . -B build-native -DBUILD_LLVM=ON
 cmake --build build-native --target native-llvm --parallel 2
 ```
 
-Look under build-native/native-llvm-prefix/src/native-llvm-build/bin for clang and lld. This optional build has not been verified on current host toolchains. It produces host executables. Keep these separate from vendor/.
+The first build downloads the Git history of the fork. Look under build-native/native-llvm-prefix/src/native-llvm-build/bin for clang and lld. This optional build has not been verified on current host toolchains. It produces host executables. Keep these separate from vendor/.
 
 ## WebAssembly source port
 
