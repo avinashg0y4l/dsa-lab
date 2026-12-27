@@ -12,7 +12,7 @@ const link=i=>'#'+book[i].slug
 const find=()=>Math.max(0,book.findIndex(c=>c.slug===location.hash.slice(1).split('/')[0]))
 const lastUnit=db.lastUnit
 const last=Number(db.lastLesson)||0
-$('resume').href=last===0&&lastUnit?unitLink(Math.max(0,units.findIndex(u=>String(u.storage)===lastUnit))):link(book[last]?last:0)
+$('resume').href=courses[last]&&lastUnit?lessonLink(last,Math.max(0,courses[last].units.findIndex(u=>String(u.storage)===lastUnit))):link(book[last]?last:0)
 $('resume').hidden=!db.lastLesson
 $('resume').textContent='Resume '+num(last)+' →'
 function stats(){
@@ -29,30 +29,34 @@ function sidebar(){
    group.innerHTML='<summary>'+num(k)+'　'+name+'</summary>'
    book.forEach((c,j)=>{
      if(phase(j)!==k)return
-     const text=[num(j),name,j===0?introTopics.join(' ')+JSON.stringify(typeGuide):'',c.title,c.topic,c.code,j===0?JSON.stringify(units):JSON.stringify(lessons[j])].join(' ')
+     const course=courses[j]
+     const {units,topics:introTopics}=course||{}
+     const unitLink=n=>lessonLink(j,n)
+     const text=[num(j),name,course?introTopics.join(' ')+(j===0?JSON.stringify(typeGuide):''):'',c.title,c.topic,c.code,course?JSON.stringify(units):JSON.stringify(lessons[j])].join(' ')
      if(!text.toLowerCase().includes(q))return
      const a=document.createElement('a')
      a.href=link(j)
-     if(j===0 && q){
+     if(course && q){
+       const before=group.children.length
        units.forEach((u,n)=>{
          if(!(introTopics[u.topic]+JSON.stringify(u)+(u.id==="types"?JSON.stringify(typeGuide):"")).toLowerCase().includes(q))return
          const entry=document.createElement('a')
          entry.href=unitLink(n)
-         entry.textContent='1.'+(n+1)+'  '+u.title
+         entry.textContent=(j+1)+'.'+(u.topic+1)+'  '+u.title
          group.append(entry)
        })
-       if(group.children.length>1)return
+       if(group.children.length>before)return
      }
      a.innerHTML='<b>'+(done(j)?'✓':num(j))+'</b>'+esc(c.title)
      if(j===find())a.setAttribute('aria-current','page')
      group.append(a)
-     if(j===0 && find()===0 && !q){
+     if(course && find()===j && !q){
        introTopics.forEach((topic,k)=>{
          const entry=document.createElement('a')
          const start=units.findIndex(v=>v.topic===k)
-         entry.href=unitLink(k===0?1:start)
+         entry.href=unitLink(j===0&&k===0?1:start)
          entry.className='topic'
-         entry.textContent='1.'+(k+1)+'  '+topic
+         entry.textContent=(j+1)+'.'+(k+1)+'  '+topic
          const current=units.find(v=>v.id===location.hash.split('/')[1])||units[0]
          if(current.topic===k)entry.classList.add('selected')
          group.append(entry)
@@ -97,7 +101,7 @@ function render(){
  $('filter').value=''
  sidebar()
  stats()
- if(i===0)return classroom()
+ if(courses[i])return classroom(i)
  article.innerHTML=`
  <div class="crumb">Phase ${phase(i)+1}　 /　 ${names[phase(i)]}<button id="star"></button></div>
  <div class="hero"><div><small>CHAPTER ${num(i)}　 /　 30</small><h1>${esc(c.title)}</h1><div class="subtitle">${esc(c.topic)} · C++17</div></div>${draw(i)}</div>

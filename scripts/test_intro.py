@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-source = (root / "foundations.js").read_text() + "\nconsole.log(JSON.stringify(units))"
+source = (root / "foundations.js").read_text() + "\n" + (root / "complexity.js").read_text() + "\nconsole.log(JSON.stringify(courses.flatMap(c=>c.units)))"
 lessons = json.loads(subprocess.check_output(["node", "-e", source]))
 with tempfile.TemporaryDirectory() as folder:
     program = Path(folder) / "demo"
