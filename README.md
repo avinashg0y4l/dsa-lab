@@ -1,5 +1,7 @@
 # DSA Lab
 
+[Open DSA Lab](https://avinashg0y4l.github.io/dsa-lab/)
+
 Serve this directory over HTTP with Python 3 using `python -m http.server 8000` and visit http://localhost:8000. Opening index.html directly cannot load the worker.
 
 For GitHub Pages, push the contents to main and choose Settings → Pages → Deploy from a branch → main → / (root). No backend or external CDN is needed.
