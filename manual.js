@@ -12,7 +12,7 @@ const link=i=>'#'+book[i].slug
 const find=()=>Math.max(0,book.findIndex(c=>c.slug===location.hash.slice(1).split('/')[0]))
 const lastUnit=db.lastUnit
 const last=Number(db.lastLesson)||0
-$('resume').href=last===0&&lastUnit?unitLink(Number(lastUnit)):link(book[last]?last:0)
+$('resume').href=last===0&&lastUnit?unitLink(Math.max(0,units.findIndex(u=>String(u.storage)===lastUnit))):link(book[last]?last:0)
 $('resume').hidden=!db.lastLesson
 $('resume').textContent='Resume '+num(last)+' →'
 function stats(){
@@ -29,13 +29,13 @@ function sidebar(){
    group.innerHTML='<summary>'+num(k)+'　'+name+'</summary>'
    book.forEach((c,j)=>{
      if(phase(j)!==k)return
-     const text=[num(j),name,c.title,c.topic,c.code,j===0?JSON.stringify(units):JSON.stringify(lessons[j])].join(' ')
+     const text=[num(j),name,j===0?introTopics.join(' ')+JSON.stringify(typeGuide):'',c.title,c.topic,c.code,j===0?JSON.stringify(units):JSON.stringify(lessons[j])].join(' ')
      if(!text.toLowerCase().includes(q))return
      const a=document.createElement('a')
      a.href=link(j)
      if(j===0 && q){
        units.forEach((u,n)=>{
-         if(!JSON.stringify(u).toLowerCase().includes(q))return
+         if(!(introTopics[u.topic]+JSON.stringify(u)+(u.id==="types"?JSON.stringify(typeGuide):"")).toLowerCase().includes(q))return
          const entry=document.createElement('a')
          entry.href=unitLink(n)
          entry.textContent='1.'+(n+1)+'  '+u.title
@@ -46,6 +46,18 @@ function sidebar(){
      a.innerHTML='<b>'+(done(j)?'✓':num(j))+'</b>'+esc(c.title)
      if(j===find())a.setAttribute('aria-current','page')
      group.append(a)
+     if(j===0 && find()===0 && !q){
+       introTopics.forEach((topic,k)=>{
+         const entry=document.createElement('a')
+         const start=units.findIndex(v=>v.topic===k)
+         entry.href=unitLink(k===0?1:start)
+         entry.className='topic'
+         entry.textContent='1.'+(k+1)+'  '+topic
+         const current=units.find(v=>v.id===location.hash.split('/')[1])||units[0]
+         if(current.topic===k)entry.classList.add('selected')
+         group.append(entry)
+       })
+     }
    })
    if(group.children.length>1)nav.append(group)
  })

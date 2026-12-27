@@ -233,3 +233,168 @@ int main() {
  tryIt:"Test 0, 17, 18 and the word hello separately. Which input sells the last seat? Then change the capacity to 25. Can you store it in one variable so you only have to edit one line?",
  hindi:"Har baar Run se pehle group size likho. cin usse padhta hai. Agar group 1 se 17 ke beech hai, to bachi hui seats dikhti hain."
 })
+
+// Preserve the original nine URL fragments, saved drafts and quiz results.
+units.forEach((unit, index) => { unit.id = String(index+1); unit.storage = index })
+const introTopics = [
+ "Variables and Data Types","Operators","Input and Output","Conditional Statements",
+ "Loops","Functions","Pass by Value and Reference","Pointers","Dynamic Memory Allocation","Classes and Objects"
+]
+const typeGuide = [
+ ["int","int seats = 17;","Whole counts, including zero and negative changes.","Usually 4 bytes"],
+ ["long long","long long views = 5000000000LL;","Large whole numbers. LL makes this literal a long long.","At least 64 bits"],
+ ["float","float time = 2.5f;","Approximate measurements when storage matters. The f selects float.","Typically 6–7 significant digits"],
+ ["double","double avg = 2.5;","A good default for averages and measurements.","Typically 15–16 significant digits"],
+ ["char","char gate = 'A';","One narrow character unit, such as an English letter.","1 byte"],
+ ["std::string",'std::string id = "007";',"Text of variable length. Keeps leading zeros. Include <string>.","Length varies"],
+ ["bool","bool paid = true;","A yes or no decision. Prints 1 or 0 by default.","Usually 1 byte"]
+]
+const additions = [
+ {
+ id:"types", topic:0, title:"Choosing a data type",
+ hook:"A festival pass shows 007, gate A, price ₹75.50 and a paid tick. Which fields should you add together? Which must keep their exact spelling?",
+ body:[
+ "A type tells C++ which values a variable can hold and what operations mean. In int seats = 17, the type is int, the name is seats and the initial value is 17. A later assignment changes the value while the declared type stays the same.",
+ "The number 7 counts seats. The character '7' represents one printed digit. The text \"007\" is an identifier. Adding 1 to the number gives 8. Adding the text \"1\" to a std::string containing \"007\" joins the text to produce \"0071\".",
+ "Single quotes mark one character. Double quotes enclose text. Even one letter in double quotes is a string literal. std::string is a standard library class for storing and editing text. The other types in the guide are built into C++.",
+ "The first line prints 8, a space and 0071. The second prints the gate letter and the payment flag. std::boolalpha asks the output stream to spell true and false instead of printing 1 and 0."
+ ],
+ code:`#include <iostream>
+#include <string>
+
+int main() {
+    int seats = 7;
+    std::string pass = "007";
+    char gate = 'A';
+    bool paid = true;
+    std::cout << seats + 1 << " " << pass + "1" << '\\n';
+    std::cout << gate << " " << std::boolalpha << paid;
+}`,
+ options:["8 8\nA true","8 0071\nA true","71 0071\nA 1"], correct:1,
+ why:"The first + adds numbers. The second joins text. std::boolalpha prints the word true.",
+ tryIt:"Change paid to false and remove std::boolalpha <<. Run again. What does the final 0 mean? Change the pass to 0007 inside the quotes and check that all three zeros survive.",
+ hindi:"7 seats par calculation karoge, isliye int. Pass ID 007 mein zero bhi zaroori hain, isliye string. Gate ka ek letter char hai. Payment hua ya nahi, ye bool hai."
+ },
+ {
+ id:"integers",topic:0,title:"Whole numbers and their limits",
+ hook:"Each ticket costs 50,000 paise. A festival sells 100,000 tickets. Will the result fit in the same type as the two inputs?",
+ body:[
+ "A bit stores one of two values. With 8 bits there are 256 patterns. An unsigned 8-bit integer uses them for 0 through 255. A typical signed 8-bit integer uses them for −128 through 127. Signed types allow negative balances. Unsigned subtraction below zero wraps to a large value.",
+ "C++ guarantees minimum widths of 16 bits for short and int, 32 for long and 64 for long long. Common systems use 32-bit int, with values from −2,147,483,648 to 2,147,483,647. long can be 32 or 64 bits. sizeof(int) reports bytes on your platform.",
+ "The result is 5 billion paise. On a 32-bit int system, multiplying two ints first would overflow before assignment to long long. Signed overflow has undefined behavior. Starting with 1LL makes the first multiplication use long long.",
+ "For exact money calculations with two decimal places, storing whole paise avoids floating-point rounding. Check that the largest possible total fits your chosen type."
+ ],
+ code:`#include <iostream>
+int main() {
+    long count = 100000;
+    long price = 50000;
+    long long total = 1LL * count * price;
+    std::cout << total;
+}`,
+ options:["500000","5000000000","5000000"],correct:1,
+ why:"100,000 × 50,000 is 5,000,000,000. Starting with 1LL keeps the intermediate product wide enough even if long is 32 bits.",
+ tryIt:"Replace total on the cout line with sizeof(int), then sizeof(long), then sizeof(long long). Compare the byte counts. For a type’s exact maximum, include <limits> and print std::numeric_limits<int>::max().",
+ hindi:"Har integer type ki ek limit hai. Answer rakhne ke liye bada variable banana kaafi nahi. Multiplication bhi shuru se wide type mein honi chahiye."
+ },
+ {
+ id:"decimals",topic:0,title:"int vs float vs double",
+ hook:"Five litres of lemonade are shared equally between two stalls. Why does one program report 2 litres and another 2.5?",
+ body:[
+ "When both operands are integers, division drops the fractional part towards zero. The expression 5 / 2 becomes 2 before the answer goes into a double. Writing 5.0 / 2 makes the calculation use floating-point division.",
+ "A float and a double can both hold fractions. The difference is precision, the number of significant digits kept across the entire number. On common systems float uses 4 bytes and double uses 8. The literal 2.5f is float. The literal 2.5 is double.",
+ "Most systems store floating-point values in binary. Values such as 0.1 usually need rounding. std::setprecision(9) asks the printer for nine significant digits so you can see the rounding in the float. It cannot recover digits that were lost during storage.",
+ "Use double for ordinary measurements. long double may offer more precision, depending on the implementation. For division with two int variables a and b, use static_cast<double>(a) / b with a nonzero b."
+ ],
+ code:`#include <iostream>
+#include <iomanip>
+int main() {
+    double first = 5 / 2;
+    double second = 5.0 / 2;
+    float small = 0.1f;
+    double large = 0.1;
+    std::cout << first << " " << second << '\\n';
+    std::cout << std::setprecision(9)
+              << small << " " << large;
+}`,
+ options:["2.5 2.5\n0.1 0.1","2 2.5\n0.1 0.1","2 2.5\n0.100000001 0.1"],correct:2,
+ why:"In this lab integer division runs first. At nine significant digits, the stored float approximation becomes visible. The double also rounds, but the difference is too small to show here.",
+ tryIt:"Change 5 / 2 to 5 / 2.0 and predict the first line. Then change setprecision(9) to setprecision(17) and inspect the second line.",
+ hindi:"5 / 2 ka hisaab pehle integer mein hota hai. Baad mein double mein store karne se .5 wapas nahi aata. float aur double dono fractions rakhte hain, par double zyada digits sambhalta hai."
+ },
+ {
+ id:"operators",topic:1,title:"Operators",
+ hook:"Seventeen people need vans with five seats each. How many vans fill up, how many people remain, and can another van leave?",
+ body:[
+ "Arithmetic operators +, − and * add, subtract and multiply. For positive integers / counts complete groups and % gives the remainder. 17 = 3 × 5 + 2. Division and remainder require a nonzero divisor.",
+ "Use = to assign and == to compare. The comparisons !=, <, <=, > and >= ask whether values differ or fall in a particular order. Their results are bool values.",
+ "Logical AND (&&) needs both conditions. OR (||) needs at least one. ! reverses a condition. With && the right side is skipped if the left side is false, so capacity > 0 && people / capacity > 0 safely checks before dividing.",
+ "Multiplication comes before addition. Use parentheses to group calculations. people += 2 adds two to the stored count, ++people adds one and --people removes one."
+ ],
+ code:`#include <iostream>
+int main() {
+    int people = 17;
+    int capacity = 5;
+    int left = people % capacity;
+    bool spareVan = true;
+    std::cout << people / capacity << " " << left << " ";
+    std::cout << std::boolalpha << (left > 0 && spareVan);
+}`,
+ options:["3 2 true","4 2 true","3 0 false"],correct:0,
+ why:"Three full vans carry 15 people. Two remain and a spare van is available, so both conditions are true.",
+ tryIt:"Set people to 20 and then 21. Which expression tells you whether a spare van is needed?",
+ hindi:"17 / 5 se 3 poori vans milti hain. 17 % 5 se 2 log bachte hain. Dono conditions sach hon tabhi && true deta hai."
+ },
+ {
+ id:"io",topic:2,title:"Input and Output",
+ hook:"Two groups need tickets. Enter both group sizes in the input box, separated by a space, then run the program.",
+ body:[
+ "std::cin reads input and std::cout writes output. Both come from <iostream>. Follow the arrows. In cin >> a, the input goes into a. In cout << a, the stored value goes to the output.",
+ "Each >> for an integer skips leading whitespace. With input 3 4 the first number goes into a and the next into b. A newline also separates numbers. The character '\\n' starts a new output line.",
+ "For text, std::cin >> name stops at whitespace. To read a full name including spaces, include <string>, declare std::string name and use std::getline(std::cin >> std::ws, name). Here std::ws skips leading whitespace.",
+ "An invalid number can make the stream fail. This example assumes two valid small counts. The final project checks for failed input."
+ ],
+ input:"3 4",code:`#include <iostream>
+int main() {
+    int a = 0, b = 0;
+    std::cin >> a >> b;
+    std::cout << "Tickets: " << a + b;
+}`,
+ options:["Tickets: 34","Tickets: 7","Tickets: a + b"],correct:1,
+ why:"The two inputs are integers, so + adds them. Only the label is inside quotes.",
+ tryIt:"Enter 12 8, then replace a + b with a * b. Predict the new output before pressing Run.",
+ hindi:"cin input ko variable mein rakhta hai. cout uski value dikhata hai. 3 aur 4 dono int hain, isliye 7 aayega."
+ },
+ {
+ id:"memory",topic:8,title:"Dynamic Memory Allocation",
+ hook:"The number of ticket desks is known only when the festival opens. How can you store one counter per desk and release the storage safely?",
+ body:[
+ "A local variable normally lasts until its block ends. A new expression creates an object with dynamic storage duration. Its lifetime is independent of the local pointer. For a single object, pair int* p = new int{0} with delete p.",
+ "For a group of n integers, new int[n]{} returns a pointer to the first element and initializes every count to zero. Indices start at 0 and end at n−1. Here n is 3, so the last index is 2.",
+ "Use delete[] for memory obtained with new[]. Losing the only owning pointer without releasing the allocation leaks memory. Reading a freed element or deleting the allocation twice is invalid. Assigning nullptr clears this pointer, but other copies would still dangle.",
+ "For everyday C++, prefer std::vector<int> counts(n, 0). It owns its storage and releases it when the vector leaves scope. Include <vector> and omit the delete[] and nullptr lines when using a vector."
+ ],
+ code:`#include <iostream>
+int main() {
+    int n = 3;
+    int* counts = new int[n]{};
+    counts[0] = 7;
+    counts[2] = 4;
+    std::cout << counts[0] << " " << counts[1]
+              << " " << counts[2];
+    delete[] counts;
+    counts = nullptr;
+}`,
+ options:["7 4 0","7 0 4","7 3 4"],correct:1,
+ why:"The braces start all three counters at zero. Only the first and last counters change. Printing happens before release.",
+ tryIt:"Replace the raw allocation with std::vector<int> counts(n, 0) and include <vector>. Remove both cleanup lines. Verify that the output stays the same.",
+ hindi:"new[] se jagah maangi, delete[] se release ki. Pointer ka scope khatam hone par raw allocation khud release nahi hoti. vector ye zimmedari sambhalta hai."
+ }
+]
+additions.forEach(u=>{u.storage=u.id})
+const [hello,variables,conditions,loops,functions,refs,pointers,objects,project]=units
+;[hello,variables,conditions,loops,functions,refs,pointers,objects,project].forEach((u,i)=>{
+ u.topic=[0,0,3,4,5,6,7,9,9][i]
+})
+loops.body.push("Use for when the counter has a clear start, test and update. A while loop checks before each round and can run zero times. A do-while loop checks after the body, so it runs at least once. break exits a loop and continue skips the remaining work in the current round.")
+conditions.body.push("Use else if to test another condition when the first fails. A switch can select among fixed integer or character values. Each case normally ends in break to prevent execution from continuing into the next case.")
+units.splice(0,units.length,hello,variables,...additions.slice(0,5),conditions,loops,functions,refs,pointers,additions[5],objects,project)

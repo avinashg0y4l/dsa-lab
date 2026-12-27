@@ -72,3 +72,13 @@ section .input{padding:0 20px;margin:0;border-radius:0;background:#f1f5f1}
 #feedback{margin-top:16px}
 @media(max-width:600px){.terminal{display:none}.rail{gap:3px}.rail a{font-size:12px}#source{font-size:14px;padding:12px}.start{min-height:130px}}
 #trace{margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}mark{background:#defb89}
+.guide{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0}
+.guide>div{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;padding:14px 18px;align-items:center}
+.guide>div:nth-child(odd){background:#edf6ef}
+.guide code,.guide span{font-size:14px;overflow-wrap:anywhere}
+.guide code{color:#08604b}.guide span:last-child{color:#50695e}
+nav .topic{font-size:13px;padding:7px 6px 7px 22px}
+.topic.selected{color:var(--green);font-weight:750}
+.rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(35px,1fr))}
+@media(max-width:620px){.guide>div{grid-template-columns:1fr}.rail{grid-template-columns:repeat(8,1fr)}}
+.typesNav a{padding:6px 10px;border-radius:7px}.typesNav a:hover{text-decoration:underline}

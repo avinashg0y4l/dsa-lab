@@ -1,4 +1,4 @@
-const unitLink=n=>'#'+book[0].slug+'/'+(n+1)
+const unitLink=n=>'#'+book[0].slug+'/'+units[n].id
 let runner, deadline
 function stopClassRun(){
  clearTimeout(deadline)
@@ -27,28 +27,32 @@ function runExample(){
  runner.postMessage({code:$('source').value,inputs:[$('input').value]})
 }
 function classroom(){
- const requested=Number(location.hash.split('/')[1])-1
+ const requested=units.findIndex(v=>v.id===location.hash.split('/')[1])
  const n=units[requested]?requested:0
- const u=units[n], key='introDraft-'+n
- db.lastUnit=n
+ const u=units[n], key='introDraft-'+u.storage
+ db.lastUnit=u.storage
  document.title=u.title+' · DSA Lab'
  article.innerHTML=`
- <div class="crumb">Chapter 01　 /　 C++ basics<button id="star"></button></div>
+ <div class="crumb">1.${u.topic+1}　 /　 ${introTopics[u.topic]}<button id="star"></button></div>
  <div class="hero start"><div><small>LESSON ${num(n)}　 /　 ${num(units.length)}</small>
  <h1>${esc(u.title)}</h1></div><div class="terminal" aria-hidden="true"><div>● ● ●</div>&gt;_ <span>C++</span></div></div>
- <div class="rail">${units.map((v,j)=>`<a href="${unitLink(j)}" title="${esc(v.title)}" aria-label="${esc(v.title)}" ${j===n?'aria-current="step"':''}>${db['passedUnit'+j]?'✓':num(j)}</a>`).join('')}</div>
- <details class="contents"><summary>All lessons in this chapter</summary>${units.map((v,j)=>`<a href="${unitLink(j)}">${num(j)}　 ${esc(v.title)}</a>`).join('')}</details>
+ <div class="rail">${units.map((v,j)=>`<a href="${unitLink(j)}" title="${esc(v.title)}" aria-label="${esc(v.title)}" ${j===n?'aria-current="step"':''}>${db['passedUnit'+v.storage]?'✓':num(j)}</a>`).join('')}</div>
+ <details class="contents"><summary>Chapter 1 · 10 topics and ${units.length} lessons</summary>
+ ${introTopics.map((t,k)=>`<h3>1.${k+1} · ${esc(t)}</h3>${units.map((v,j)=>v.topic===k?`<a href="${unitLink(j)}">${num(j)}　 ${esc(v.title)}</a>`:'').join('')}`).join('')}</details>
+ ${u.topic===0?`<div class="jump typesNav">${['Variables','Data types','Integer limits','Decimal precision'].map((label,j)=>`<a href="${unitLink(j+1)}" ${n===j+1?'aria-current="page"':''}>${label}</a>`).join('')}</div>`:''}
  <section><p class="lead">${esc(u.hook)}</p>
+ ${u.id==='types'?`<div class="guide">${typeGuide.map(([name,sample,why,size])=>`<div><strong>${esc(name)}</strong><code>${esc(sample)}</code><span>${esc(why)}</span><span>${esc(size)}</span></div>`).join('')}</div>
+ <p class="note">A byte is a unit of storage. Actual sizes depend on the platform. Precision counts meaningful digits, including digits before the decimal point.</p>`:''}
  ${n===0?'<p>A program is a list of instructions. The compiler checks your C++ and turns it into something the browser can run. Press <b>Run</b> below. Read the result under <b>Output</b>. No installation needed.</p>':''}
  <div class="bar">main.cpp<button id="restore">Reset</button><button id="launch">▶ Run</button></div>
  <textarea id="source" aria-label="Editable C++ program" spellcheck="false" rows="${u.code.trimEnd().split('\n').length+1}"></textarea>
- <details class="input" ${u.input?'open':'hidden'}><summary>Input · enter your group size</summary><input id="input" value="${u.input||''}" aria-label="Standard input"></details>
+ <details class="input" ${u.input?'open':'hidden'}><summary>Input · enter numbers before running</summary><input id="input" value="${u.input||''}" aria-label="Standard input"></details>
  <div class="result"><strong>Output</strong><pre id="output" aria-live="polite">Press Run to start.</pre></div>
  <p class="note">Your edits stay in this browser. Reset restores the original example.</p></section>
  <section><h2>How it works</h2>
  ${n===1?'<div class="demo"><strong>Trace the original sale</strong><pre id="trace"></pre><p id="value" aria-live="polite"></p><button id="advance">Next line →</button></div>':''}${u.body.map(p=>'<p>'+esc(p)+'</p>').join('')}
  <details><summary>Hinglish mein samjho</summary><p>${esc(u.hindi)}</p></details></section>
- <section><small>QUICK CHECK</small><h2>What does the original program print${u.input?' for input 5':''}?</h2>
+ <section><small>QUICK CHECK</small><h2>What does the original program print${u.input?' for input '+u.input:''}?</h2>
  <div class="answers">${u.options.map(x=>'<button><code>'+esc(String(x))+'</code></button>').join('')}</div>
  <p id="feedback" aria-live="polite"></p>
  <div class="demo"><strong>Your turn</strong><p>${esc(u.tryIt)}</p><button id="change">Edit the program ↑</button></div></section>
@@ -97,7 +101,7 @@ function classroom(){
    button.className=right?'right':'wrong'
    $('feedback').textContent=(right?'Correct. ':'Look again. ')+u.why
    if(right){
-    db['passedUnit'+n]=1
+    db['passedUnit'+u.storage]=1
     article.querySelector('.rail [aria-current]').textContent='✓'
    }
  })
