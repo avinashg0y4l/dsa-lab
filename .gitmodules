@@ -1,0 +1,4 @@
+[submodule "compiler/llvm-project"]
+ path = compiler/llvm-project
+ url = https://github.com/binji/llvm-project.git
+ shallow = true

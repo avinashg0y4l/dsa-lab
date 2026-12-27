@@ -32,6 +32,7 @@ function stop(msg){
 function openTask(n){
  stop('Run your code to see the output.')
  id=n
+ $("edit").querySelector("strong").textContent=example?.slug===n?"Example "+n.slice(0,2):"main.cpp"
  const q=tasks[n]
  $('left').hidden=$('check').hidden=!q
  $('practice').classList.toggle('active',!!q)
@@ -42,7 +43,7 @@ function openTask(n){
  $('question').innerHTML=`<small>${String(n+1).padStart(2,'0')}　/　${q[0]}　 ·　Easy</small><h2>${q[1]}</h2><p>${q[2]}</p><h4>Input format</h4><p>${format}</p><h4>Sample input</h4><pre>${decode(q[5])}</pre><h4>Expected output</h4><pre>${decode(q[6])}</pre><p>${q[3]}</p><details><summary>Show hint</summary>${q[4]}</details>`
  $('left').scrollTop=0
  }
- editor.setValue(db['source'+n]??(q?base:base.replace('// Write your code here','cout << "Hello, DSA Lab!" << endl;')))
+ editor.setValue(db['source'+n]??(example?.slug===n?example.code:q?base:base.replace('// Write your code here','cout << "Hello, DSA Lab!" << endl;')))
  editor.clearHistory()
  $('stdin').value=db['input'+n]??(q?decode(q[5]):'')
  editor.refresh()
@@ -65,7 +66,7 @@ $('practice').onclick=()=>openTask(Number(db.last)||0)
 $('prev').onclick=()=>openTask((id+9)%10)
 $('next').onclick=()=>openTask((id+1)%10)
 $('full').onclick=()=>{$('edit').classList.toggle('big');editor.refresh()}
-$('reset').onclick=()=>{if(confirm('Replace this code with the starter template?'))editor.setValue(base)}
+$('reset').onclick=()=>{if(confirm('Replace this code with the starter template?'))editor.setValue(example?.slug===id?example.code:base)}
 $('upload').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  const f=e.target.files[0]
@@ -98,4 +99,11 @@ function execute(test){
 }
 $('run').onclick=()=>execute(false)
 $('check').onclick=()=>execute(true)
-openTask(Number(db.last)||0)
+const params=new URLSearchParams(location.search)
+const example=book.find(c=>c.slug===params.get("example"))
+if(example){
+ $("manual").href+="#"+example.slug
+ $("manual").textContent="← Handbook"
+ $("edit").querySelector("strong").textContent="Example "+example.slug.slice(0,2)
+}
+openTask(example?.slug??(params.has("compiler")?-1:Number(db.last)||0))
