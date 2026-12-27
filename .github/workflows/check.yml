@@ -12,4 +12,4 @@ jobs:
       - run: ctest --test-dir build --output-on-failure
       - run: cmake --build build --target site
       - run: git diff --exit-code -- docs/book.js
-      - run: node --check app.js && node --check manual.js && node --check worker.js
+      - run: node --check lessons.js && node --check app.js && node --check manual.js && node --check worker.js

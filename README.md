@@ -1,6 +1,10 @@
 # DSA Lab
 
-[Open DSA Lab](https://avinashg0y4l.github.io/dsa-lab/)
+[Start the 30-chapter Hinglish course](https://avinashg0y4l.github.io/dsa-lab/) · [Practice exercises](https://avinashg0y4l.github.io/dsa-lab/practice.html)
+
+Study one chapter at a time. Search for a technique, step through the example, then answer the self-check before revealing the explanation. Saved chapters and completion marks stay in this browser.
+
+The course text lives in lessons.js in chapter order. The tested examples below are linked from each lesson.
 
 Serve this directory over HTTP with Python 3 using `python -m http.server 8000` and visit http://localhost:8000. Opening index.html directly cannot load the worker.
 

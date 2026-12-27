@@ -1,8 +1,22 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DSA Lab · C++ Workspace</title>
-<link rel=stylesheet href=vendor/codemirror.css><link rel=stylesheet href=vendor/material-darker.css><link rel=stylesheet href=style.css>
-<header><b><i>&lt;/&gt;</i> DSA Lab</b><a id=manual href="manual.html">Handbook</a><button id=practice>Practice</button><button id=play>Compiler</button><button id=plan>Roadmap</button><span class=push></span><button id=progress></button><button id=theme title="Toggle theme">☼</button></header>
-<main><section id=left><nav><button id=list>☰　Problems</button><span class=push></span><button id=prev>←</button><button id=next>→</button></nav><article id=question></article></section>
-<div id=work><section id=edit><nav><strong>main.cpp</strong><small>C++17</small><span class=push></span><button id=upload>Open</button><input hidden type=file id=file accept=".cpp,.cc,.cxx,.txt"><button id=download>Save .cpp</button><button id=reset title=Reset>↺</button><button id=full title="Expand editor">⛶</button></nav><textarea id=src></textarea></section>
-<section id=console><nav><strong>Console</strong><span class=push></span><button id=check>Check tests</button><button id=run>▶　Run</button></nav><div id=io><label>Standard input<textarea id=stdin spellcheck=false></textarea></label><label>Output<pre id=out aria-live=polite></pre></label></div></section></div></main>
-<dialog><button id=closeBtn>Close ×</button><div id=content></div></dialog>
-<script src=vendor/codemirror.js></script><script src=vendor/clike.js></script><script src=data.js></script><script src=docs/book.js></script><script src=app.js></script></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSA Lab • Learn C++</title>
+<link rel="stylesheet" href="manual.css">
+<header><button id="menu" aria-label="Show chapters" aria-expanded="false">☰</button>
+<a class="brand" href="#01-pass-by-reference"><span>&lt;/&gt;</span> DSA Lab</a>
+<div class="track">Data Structures &amp; Algorithms <em>C++</em></div>
+<a id="resume">Resume →</a><button id="saved">☆ Saved</button></header>
+<main>
+<aside>
+<div class="stats"><strong>Your progress</strong><span id="count"></span></div>
+<progress max="30" value="0"></progress>
+<input type="search" id="filter" placeholder="Search lessons …" aria-label="Search chapters and concepts">
+<nav></nav>
+</aside>
+<article></article>
+</main>
+<dialog><button id="close" aria-label="Close">✕</button><h2>Saved chapters</h2><div></div></dialog>
+<script>if(new URLSearchParams(location.search).has("example")||new URLSearchParams(location.search).has("compiler"))location.replace("practice.html"+location.search)</script><script src="docs/book.js"></script><script src="lessons.js"></script><script src="manual.js"></script>
+</html>

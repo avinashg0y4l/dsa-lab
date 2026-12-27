@@ -18,7 +18,7 @@ add_custom_target(site COMMAND "${CMAKE_COMMAND}" -E copy_directory docs "${PROJ
   COMMAND "${CMAKE_COMMAND}" -E copy_directory examples "${PROJECT_BINARY_DIR}/site/examples"
   COMMAND "${CMAKE_COMMAND}" -E copy_directory tests "${PROJECT_BINARY_DIR}/site/tests"
   DEPENDS docs compiler WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}")
-foreach(asset index.html app.js data.js style.css manual.html manual.js manual.css .nojekyll)
+foreach(asset lessons.js practice.html index.html app.js data.js style.css manual.html manual.js manual.css .nojekyll)
  add_custom_command(TARGET site POST_BUILD COMMAND "${CMAKE_COMMAND}" -E copy "${PROJECT_SOURCE_DIR}/${asset}" "${PROJECT_BINARY_DIR}/site/")
 endforeach()
 option(BUILD_LLVM "Build native Clang and LLD from the pinned fork" OFF)
